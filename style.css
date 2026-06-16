@@ -1,0 +1,1297 @@
+@font-face {
+	font-family: 'Prosorova Nastasia';
+	src: url('./Prosorovanastasiafont-Regular.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+}
+
+@font-face {
+	font-family: 'Bryndan Write';
+	src: url('./ofont.ru_Bryndan%20Write.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	--bg-top: #FFA600;
+	--bg-mid: #FF404C;
+	--bg-bottom: #f7b733;
+	--text-color: #d13030;
+	--white: #ffffff;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	overflow-x: clip;
+	max-width: 100%;
+}
+
+body {
+	background-color: var(--bg-top);
+	min-height: 100vh;
+	position: relative;
+	font-family: 'Prosorova Nastasia', sans-serif;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding-bottom: clamp(50px, 8vw, 80px);
+	overflow-x: clip;
+	max-width: 100%;
+}
+
+.lava-lamp {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: #FFA600;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.spot {
+	position: absolute;
+	opacity: 1;
+}
+
+.spot-1 {
+	width: clamp(400px, 50vw, 600px);
+	height: clamp(500px, 50vw, 600px);
+	top: -5%;
+	right: -30%;
+	left: auto;
+	background: radial-gradient(50% 50% at 50% 50%, #FF3643 65%, rgba(255, 54, 67, 0) 100%);
+}
+
+.spot-2 {
+	width: clamp(600px, 150vw, 2000px);
+	height: clamp(700px, 140vw, 1500px);
+	top: 10%;
+	right: -20%;
+	left: auto;
+	background: radial-gradient(150% 40% at 50% 50%, #FF3643 65%, rgba(255, 54, 67, 0) 100%);
+	transform: rotate(-10deg);
+}
+
+.spot-3 {
+	width: clamp(400px, 80vw, 1000px);
+	height: clamp(800px, 150vw, 1600px);
+	top: 26%;
+	left: 50%;
+	transform: translateX(-50%);
+	background: radial-gradient(50% 50% at 50% 50%, #FF3643 70%, rgba(255, 54, 67, 0) 100%);
+}
+
+.spot-4 {
+	width: clamp(400px, 80vw, 900px);
+	height: clamp(500px, 100vw, 1000px);
+	top: 50%;
+	left: -15%;
+	background: radial-gradient(50% 50% at 50% 50%, #FF3643 65%, rgba(255, 54, 67, 0) 100%);
+	transform: rotate(10deg);
+}
+
+.spot-5 {
+	width: clamp(350px, 70vw, 800px);
+	height: clamp(450px, 90vw, 900px);
+	top: 75%;
+	left: -15%;
+	background: radial-gradient(50% 50% at 50% 50%, #FF3643 65%, rgba(255, 54, 67, 0) 100%);
+}
+
+.container {
+	max-width: 1360px;
+	width: 100%;
+	padding: clamp(20px, 4vw, 32px) clamp(15px, 4vw, 24px);
+	display: flex;
+	flex-direction: column;
+	gap: clamp(40px, 8vw, 60px);
+}
+
+.desktop-column {
+	display: flex;
+	flex-direction: column;
+	max-width: 1200px;
+	gap: clamp(32px, 6vw, 40px);
+}
+
+.section-title {
+	width: 100%;
+	display: flex;
+	margin-bottom: clamp(10px, 3vw, 20px);
+}
+
+.two-columns-section {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	gap: clamp(40px, 8vw, 60px);
+}
+
+.column-when,
+.column-where {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+}
+
+.section-title--center {
+	justify-content: center;
+}
+
+.section-title--left {
+	justify-content: flex-start;
+}
+
+.section-title--right {
+	justify-content: flex-end;
+}
+
+.title-img {
+	width: clamp(260px, 75vw, 400px);
+	height: auto;
+	display: block;
+	filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.05));
+}
+
+.title-img--when {
+	transform: translateX(80px);
+}
+
+.title-img--where {
+	transform: translateX(-80px);
+}
+
+.title-img--time {
+	transform: none;
+}
+
+.title-img--anketa {
+	transform: translateX(-40px);
+}
+
+@media (min-width: 900px) {
+	.title-img {
+		width: clamp(350px, 30vw, 550px);
+	}
+
+	.section-title--right {
+		justify-content: center;
+	}
+
+	.title-img--when,
+	.title-img--where,
+	.title-img--time,
+	.title-img--anketa {
+		transform: none !important;
+	}
+}
+
+.polaroid-container {
+	position: relative;
+	width: 100%;
+	max-width: 400px;
+	margin: 0 auto clamp(20px, 4vw, 40px) auto;
+	padding: clamp(20px, 4vw, 40px) 0;
+	z-index: 1;
+}
+
+.polaroid-container::before {
+	content: '';
+	position: absolute;
+	top: -90px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 100vw;
+	height: calc(100% + 150px);
+	background-image: url('images/bg-images/bg_love.svg');
+	background-size: cover;
+	background-position: top center;
+	background-repeat: no-repeat;
+	z-index: -1;
+}
+
+.polaroid {
+	transform: rotate(11deg);
+	padding: clamp(8px, 2vw, 12px);
+}
+
+.start-polaroid-img {
+	display: block;
+	margin: 0 auto;
+	width: clamp(280px, 75vw, 360px);
+	height: auto;
+	transform: rotate(11deg);
+	filter: drop-shadow(0px 10px 25px rgba(0, 0, 0, 0.15));
+	position: relative;
+	z-index: 2;
+}
+
+.polaroid.right-tilt {
+	transform: rotate(4deg);
+}
+
+.polaroid.end-polaroid {
+	text-transform: none;
+	max-width: 400px;
+	margin: 0 auto;
+}
+
+.date-section {
+	font-family: 'Prosorova Nastasia', sans-serif;
+	text-transform: uppercase;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: clamp(43px, 6vw, 60px);
+	gap: clamp(15px, 4vw, 30px);
+	color: white;
+}
+
+.date-section span {
+	display: inline-flex;
+	align-items: center;
+	position: relative;
+}
+
+.date-section span:not(:last-child)::after {
+	content: '';
+	position: absolute;
+	right: calc(clamp(15px, 4vw, 30px) / -2);
+	top: 50%;
+	transform: translateY(-50%);
+	width: 2px;
+	height: clamp(60px, 10vw, 90px);
+	background-color: var(--white);
+}
+
+.date-section .big-num {
+	font-size: clamp(86px, 12vw, 120px);
+	line-height: 0.9;
+}
+
+.where-section {
+	position: relative;
+	display: block !important;
+	width: 100%;
+	min-height: clamp(220px, 40vw, 260px);
+	margin-top: clamp(15px, 4vw, 30px);
+}
+
+.where-text {
+	position: relative;
+	z-index: 2;
+	width: 55%;
+}
+
+.where-text h3 {
+	font-family: 'Bryndan Write', cursive;
+	font-size: clamp(40px, 8vw, 53px);
+	font-weight: normal;
+	line-height: 1;
+	margin-bottom: 10px;
+	color: var(--white);
+}
+
+.separator-line {
+	width: clamp(100px, 30vw, 162px);
+	height: 2px;
+	background-color: var(--white);
+	border-radius: 5px;
+	margin-bottom: 15px;
+	opacity: 0.9;
+	transform: rotate(-1deg);
+}
+
+.where-text p {
+	font-family: 'Montserrat', sans-serif;
+	font-weight: 500;
+	font-size: clamp(12px, 3vw, 16px);
+	color: var(--white);
+	line-height: 1.4;
+}
+
+.where-section .polaroid.polaroid--compact {
+	margin-top: 20px;
+	position: absolute;
+	top: -10px;
+	right: -10px;
+	transform: rotate(7.73deg) !important;
+	max-width: none !important;
+	width: clamp(170px, 44vw, 210px) !important;
+	height: 100%;
+	z-index: 1;
+	background-color: transparent;
+	background-image: url('images/bg-images/polaroid.svg');
+	background-size: 100% 100%;
+	background-repeat: no-repeat;
+	background-position: center;
+	box-shadow: none;
+	padding: clamp(12px, 3vw, 16px) clamp(12px, 3vw, 16px) clamp(22px, 7vw, 40px) clamp(12px, 3vw, 16px);
+}
+
+.where-section .polaroid.polaroid--compact img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	margin-bottom: 0;
+}
+
+.where-section .polaroid.polaroid--compact .map-link {
+	display: block;
+	color: #FFA600 !important;
+	font-family: 'Montserrat', sans-serif !important;
+	font-weight: 500;
+	font-size: clamp(12px, 3vw, 16px);
+	text-decoration: underline;
+	text-transform: none;
+	border-bottom: none;
+	text-align: center;
+}
+
+.desktop-column--left>.section-title:has(+ .timeline) {
+	width: 100vw;
+	position: relative;
+	margin-left: calc(-50vw + 50%);
+	margin-right: calc(-50vw + 50%);
+	padding-left: clamp(15px, 4vw, 24px);
+	padding-right: clamp(15px, 4vw, 24px);
+	justify-content: center;
+}
+
+.timeline {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: clamp(10px, 3vw, 20px);
+	width: 100vw;
+	max-width: none;
+	margin: 0;
+	margin-left: calc(-50vw + 50%);
+	margin-right: calc(-50vw + 50%);
+	padding: 0 clamp(15px, 4vw, 24px);
+}
+
+.time-item {
+	background-color: transparent;
+	border: none;
+	border-radius: 0;
+	background-image: url('images/bg-images/Subtract.svg');
+	background-size: 100% 100%;
+	background-repeat: no-repeat;
+	background-position: center;
+	width: clamp(160px, 45vw, 240px);
+	height: clamp(95px, 26vw, 140px);
+	display: flex;
+	flex-direction: column;
+	padding: 0;
+	position: relative;
+	z-index: 2;
+	flex-shrink: 0;
+}
+
+.time-item:nth-of-type(odd) {
+	margin-left: auto;
+	margin-right: 0;
+}
+
+.time-item:nth-of-type(even) {
+	margin-left: 0;
+	margin-right: auto;
+}
+
+.timeline-arrow {
+	position: absolute;
+	z-index: 1;
+	height: auto;
+	pointer-events: none;
+}
+
+.arrow-1 {
+	top: 10%;
+	left: 15%;
+	transform: translateY(-50%);
+	width: clamp(90px, 28vw, 140px);
+}
+
+.arrow-2 {
+	top: 32%;
+	right: 15%;
+	transform: translateY(-50%);
+	width: clamp(90px, 28vw, 140px);
+}
+
+.arrow-3 {
+	top: 67%;
+	left: 57%;
+	transform: translateY(-50%);
+	width: clamp(90px, 28vw, 140px);
+}
+
+.arrow-4 {
+	top: 87%;
+	right: 55%;
+	transform: translateY(-50%);
+	width: clamp(90px, 28vw, 140px);
+}
+
+.time-item .time {
+	font-family: 'Bryndan Write', cursive;
+	color: var(--white);
+	font-size: clamp(38px, 10vw, 54px);
+	font-weight: normal;
+	height: 70%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding-top: 5px;
+}
+
+.time-item .event {
+	font-family: 'Bryndan Write', cursive;
+	color: #FF3643;
+	font-size: clamp(18px, 5vw, 24px);
+	height: 30%;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding-bottom: 5px;
+}
+
+.dress-code-section {
+	position: relative;
+	width: 100vw;
+	margin-left: calc(-50vw + 50%);
+	margin-right: calc(-50vw + 50%);
+	padding: clamp(60px, 10vw, 100px) clamp(15px, 4vw, 24px);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	z-index: 1;
+}
+
+.dress-code-bg {
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	width: clamp(1200px, 250vw, 3500px);
+	height: 100%;
+	background-image: url('images/bg-images/colors_bg.svg');
+	background-size: 100% 100%;
+	background-repeat: no-repeat;
+	background-position: center;
+	z-index: -1;
+}
+
+.dress-code-content {
+	max-width: 600px;
+	position: relative;
+	z-index: 2;
+}
+
+.dress-code-title {
+	font-family: 'Bryndan Write', cursive;
+	font-size: clamp(48px, 10vw, 72px);
+	text-transform: none;
+	margin-bottom: clamp(15px, 3vw, 25px);
+	background: linear-gradient(135deg, #FFA600 0%, #FF3643 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	color: transparent;
+}
+
+.dress-code-desc {
+	font-family: 'Prosorova Nastasia', sans-serif;
+	font-size: clamp(20px, 5vw, 28px);
+	color: #F0812F;
+	line-height: 1.3;
+	margin-bottom: clamp(20px, 5vw, 35px);
+	text-transform: none;
+}
+
+.men-desc {
+	margin-top: clamp(20px, 5vw, 35px);
+	margin-bottom: clamp(15px, 4vw, 25px);
+}
+
+.palette-blobs {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: clamp(12px, 2.5vw, 20px);
+}
+
+.main-palette-img {
+	width: 100vw;
+	max-width: 500px;
+	height: auto;
+	margin: 0 auto;
+	display: block;
+}
+
+.palette-blobs {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: clamp(15px, 3vw, 25px);
+}
+
+.palette-blobs--men img {
+	width: clamp(80px, 22vw, 120px);
+	transition: transform 0.3s ease;
+}
+
+.palette-blobs--men .white {
+	transform: translateX(8px);
+	width: clamp(80px, 22vw, 120px);
+}
+
+@media (min-width: 900px) {
+	.dress-code-desc {
+		font-size: clamp(24px, 2.4vw, 32px);
+	}
+}
+
+.section-title--left .anketa-title::after {
+	background-image: url('images/clouds/anketa.svg');
+	height: 100%;
+	width: 200% !important;
+	left: 85% !important;
+}
+
+.rsvp-form {
+	font-family: 'Bryndan Write', cursive;
+	background-color: transparent;
+	border: none;
+	border-radius: 0;
+	background-image: url('images/bg-images/form_frame.svg');
+	background-size: 100% 100%;
+	background-repeat: no-repeat;
+	background-position: center;
+	padding: clamp(30px, 7vw, 50px) clamp(20px, 5vw, 35px);
+	width: min(342px, 92vw);
+	margin: 0 auto;
+	color: #FF3643;
+	display: flex;
+	flex-direction: column;
+}
+
+.form-title-main {
+	font-size: clamp(18px, 5vw, 24px);
+}
+
+.form-title-alcohol {
+	font-size: clamp(16px, 4.5vw, 22px);
+}
+
+.rsvp-form,
+.rsvp-form input,
+.rsvp-form h3,
+.checkbox-group label {
+	font-family: 'Bryndan Write', cursive;
+	text-transform: none;
+	color: #FF3643;
+}
+
+.rsvp-form h3 {
+	font-size: clamp(16px, 4.5vw, 22px);
+}
+
+.rsvp-form input[type="text"] {
+	width: 100%;
+	padding: 12px 15px;
+	margin: 10px 0 15px 0;
+	background-color: transparent;
+	border: 2px solid #FF3643;
+	border-radius: 8px;
+	font-size: clamp(18px, 4vw, 22px);
+	outline: none;
+}
+
+.rsvp-form input[type="text"]::placeholder {
+	color: rgba(255, 54, 67, 0.6);
+}
+
+.checkbox-group {
+	display: flex;
+	align-items: flex-start;
+	margin-bottom: 15px;
+}
+
+.checkbox-group input[type="radio"],
+.checkbox-group input[type="checkbox"] {
+	display: none;
+}
+
+.checkbox-group label {
+	font-size: clamp(18px, 4vw, 22px);
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	line-height: 1.1;
+}
+
+.checkbox-group label::before {
+	content: '';
+	display: inline-block;
+	width: 28px;
+	height: 28px;
+	border: 2px solid #FF3643;
+	border-radius: 6px;
+	margin-right: 12px;
+	background-color: transparent;
+	flex-shrink: 0;
+	transition: all 0.2s ease;
+}
+
+.checkbox-group input:checked+label::before {
+	background-color: #FF3643;
+	box-shadow: inset 0 0 0 5px #FFFFFF;
+}
+
+.submit-btn {
+	font-family: 'Bryndan Write', cursive;
+	transform: translateY(-5px);
+	text-transform: none;
+	width: 100%;
+	background: transparent;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	line-height: 1;
+	padding: 0;
+	color: white;
+	border: none;
+	padding: 1rem 0 0 0;
+	font-size: clamp(22px, 5vw, 28px);
+	border-radius: 10px;
+	cursor: pointer;
+	transition: opacity 0.3s ease;
+}
+
+.submit-btn:hover {
+	opacity: 0.85;
+}
+
+.contacts {
+	display: flex;
+	flex-direction: column;
+	width: 100vw;
+	margin-left: calc(-50vw + 50%);
+	margin-right: calc(-50vw + 50%);
+	overflow: hidden;
+}
+
+.contacts p {
+	font-family: 'Bryndan Write', cursive;
+	font-size: clamp(22px, 5vw, 24px);
+	color: white;
+	text-align: center;
+	line-height: 1.5;
+	margin-bottom: 25px;
+	padding: 0 clamp(15px, 4vw, 24px);
+}
+
+.contact-pill {
+	display: flex;
+	width: 100%;
+	background: transparent;
+	padding: 0;
+	box-shadow: none;
+	margin-bottom: clamp(10px, 3vw, 20px);
+}
+
+.contact-img {
+	width: clamp(260px, 75vw, 360px);
+	height: auto;
+	display: block;
+	filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.05));
+}
+
+.contact-anastasia {
+	justify-content: flex-start;
+}
+
+.contact-anastasia .contact-img {
+	transform: none;
+}
+
+.contact-valeria {
+	justify-content: flex-end;
+}
+
+.contact-valeria .contact-img {
+	transform: none;
+}
+
+@media (min-width: 900px) {
+	.contacts {
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 40px;
+		overflow: visible;
+		margin-left: 0;
+		margin-right: 0;
+		width: 100%;
+	}
+
+	.contacts p {
+		width: 100%;
+		margin-bottom: 10px;
+	}
+
+	.contact-pill {
+		width: auto;
+		margin-bottom: 0;
+	}
+
+	.contact-img {
+		width: 350px;
+	}
+}
+.final-polaroid-img {
+	display: block;
+	margin: 40px auto 0 auto; /* Упростили запись маржинов */
+	width: 284px;
+	height: 311px;
+	transform: rotate(-8.59deg);
+	filter: drop-shadow(0px 10px 25px rgba(0, 0, 0, 0.15));
+	position: relative;
+	z-index: 2; /* На всякий случай жестко выводим фотку поверх фона */
+}
+
+.polaroid-container--end {
+	position: relative;
+	width: 100%;
+}
+
+.polaroid-container--end::before {
+	content: '';
+	position: absolute;
+	
+	/* Привязываем псевдоэлемент ровно к центру контейнера */
+	top: 50%;
+	left: 50%;
+
+	/* Сдвигаем его назад на половину собственной ширины/высоты и задаем нужный угол 7.18° */
+	transform: translate(-50%, -45%) rotate(0);
+
+	/* Берем ширину чуть с запасом, чтобы при повороте не оголились пустые углы */
+	width: 110vw;
+	height: calc(100% + 120px);
+
+	background-image: url('images/bg-images/bg_love.svg');
+	background-size: cover;
+	background-position: center; /* Обязательно center, чтобы надпись была точно за фото */
+	background-repeat: no-repeat;
+	z-index: -1;
+}
+
+@media (max-width: 360px) {
+	.rsvp-form {
+		padding: 22px 22px;
+
+		background-image: url('images/bg-images/form_frame_340.svg');
+		background-size: 100% 100%;
+		background-repeat: no-repeat;
+
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: stretch;
+		margin: 0 auto;
+		width: min(320px, 94vw);
+	}
+
+	.form-title-main {
+		font-size: 16px;
+		margin-bottom: 8px;
+	}
+
+	.form-title-alcohol {
+		font-size: 14px;
+	}
+
+	.rsvp-form input[type="text"] {
+		font-size: 14px;
+		padding: 8px 10px;
+		margin: 4px 0 8px 0;
+	}
+
+	.checkbox-group {
+		margin-bottom: 6px;
+	}
+
+	.checkbox-group label {
+		font-size: 13px;
+		line-height: 1.2;
+	}
+
+	.checkbox-group label::before {
+		width: 16px;
+		height: 16px;
+		margin-right: 7px;
+	}
+
+	.submit-btn {
+		font-size: 16px;
+		padding: 6px 0 0 0;
+	}
+}
+
+@media (min-width: 420px) {
+	.rsvp-form {
+		background-image: url('images/bg-images/form_frame_470.svg');
+		background-size: 100% 100%;
+		background-repeat: no-repeat;
+
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: stretch;
+		margin: 0 auto;
+		aspect-ratio: auto;
+		max-width: none;
+
+		width: min(370px, 92vw);
+		padding: 40px 45px;
+	}
+
+	.form-title-main {
+		font-size: 20px;
+		margin-bottom: 8px;
+	}
+
+	.form-title-alcohol {
+		font-size: 18px;
+	}
+
+	.rsvp-form input[type="text"] {
+		font-size: 16px;
+		padding: 8px 10px;
+		margin: 4px 0 8px 0;
+	}
+
+	.checkbox-group {
+		margin-bottom: 8px;
+	}
+
+	.checkbox-group label {
+		font-size: 15px;
+	}
+
+	.checkbox-group label::before {
+		width: 20px;
+		height: 20px;
+		margin-right: 10px;
+	}
+
+	.submit-btn {
+		font-size: 20px;
+		padding: 8px 0 0 0;
+		margin-top: 4px;
+	}
+}
+
+/* Переопределяем размеры для 430px */
+@media (min-width: 430px) {
+	.rsvp-form {
+		width: min(390px, 92vw);
+		padding: 38px 44px;
+	}
+
+	.form-title-main {
+		font-size: 22px;
+	}
+
+	.form-title-alcohol {
+		font-size: 20px;
+	}
+
+	.rsvp-form input[type="text"] {
+		font-size: 18px;
+	}
+
+	.checkbox-group label {
+		font-size: 17px;
+	}
+
+	.checkbox-group label::before {
+		width: 22px;
+		height: 22px;
+	}
+
+	.submit-btn {
+		font-size: 22px;
+		margin-top: 6px;
+	}
+}
+
+/* Переопределяем размеры для 500px */
+@media (min-width: 500px) {
+	.rsvp-form {
+		width: min(470px, 92vw);
+		/* Убрали min-height */
+		padding: 45px 55px;
+	}
+
+	.form-title-main {
+		font-size: 26px;
+		margin-bottom: 12px;
+	}
+
+	.form-title-alcohol {
+		font-size: 22px;
+	}
+
+	.rsvp-form input[type="text"] {
+		font-size: 20px;
+		padding: 10px 14px;
+		margin: 8px 0 12px 0;
+	}
+
+	.checkbox-group {
+		margin-bottom: 10px;
+	}
+
+	.checkbox-group label {
+		font-size: 19px;
+	}
+
+	.checkbox-group label::before {
+		width: 24px;
+		height: 24px;
+		margin-right: 12px;
+	}
+
+	.submit-btn {
+		font-size: 24px;
+		padding: 20px 0 0 0;
+		margin-top: 8px;
+	}
+}
+
+@media (min-width: 550px) {
+	.rsvp-form {
+		width: min(490px, 92vw);
+		padding: 48px 58px;
+	}
+
+	.form-title-main {
+		font-size: 28px;
+		margin-bottom: 14px;
+	}
+
+	.form-title-alcohol {
+		font-size: 24px;
+	}
+
+	.rsvp-form input[type="text"] {
+		font-size: 20px;
+		padding: 10px 14px;
+		margin: 8px 0 12px 0;
+	}
+
+	.checkbox-group label {
+		font-size: 20px;
+	}
+
+	.checkbox-group label::before {
+		width: 26px;
+		height: 26px;
+		margin-right: 12px;
+	}
+
+	.submit-btn {
+		font-size: 26px;
+		margin-top: 12px;
+		padding: 18px 0 0 0;
+	}
+}
+
+@media (min-width: 800px) {
+	.container {
+		max-width: 900px;
+		margin: 0 auto;
+		padding: 60px 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 80px;
+	}
+
+	.desktop-column {
+		width: 100%;
+		max-width: 100%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 80px;
+	}
+
+	.timeline,
+	.dress-code-section,
+	.desktop-column--left>.section-title:has(+ .timeline) {
+		width: 100%;
+		margin-left: 0;
+		margin-right: 0;
+		padding-left: 0;
+		padding-right: 0;
+		left: auto;
+		right: auto;
+	}
+
+	.section-title {
+		justify-content: center;
+	}
+
+	.title-img {
+		width: 450px;
+	}
+
+	.title-img--when,
+	.title-img--where,
+	.title-img--time,
+	.title-img--anketa {
+		transform: none;
+	}
+
+	.date-section {
+		font-size: 60px;
+	}
+
+	.date-section .big-num {
+		font-size: 140px;
+	}
+
+	.date-section span:not(:last-child)::after {
+		height: 110px;
+	}
+
+	.where-section {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		gap: 60px;
+		width: 100%;
+		margin-top: 30px;
+	}
+
+	.where-text {
+		width: 50%;
+		text-align: left;
+	}
+
+	.where-text h3 {
+		font-size: 60px;
+	}
+
+	.timeline {
+		max-width: 650px;
+		margin: 0 auto;
+	}
+
+	.time-item {
+		width: 300px;
+		height: 130px;
+	}
+
+	.time-item .time {
+		font-size: 52px;
+	}
+
+	.time-item .event {
+		font-size: 22px;
+	}
+
+	.rsvp-form input[type="text"] {
+		padding: 16px 20px;
+		font-size: 22px;
+	}
+
+	.checkbox-group label {
+		font-size: 24px;
+	}
+
+	.submit-btn {
+		font-size: 28px;
+		padding: 20px 0 0 0;
+		margin-top: 25px;
+	}
+
+	.polaroid-container::before,
+	.polaroid-container--end::before {
+		background-size: 800px;
+		-webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 70%);
+		mask-image: radial-gradient(ellipse at center, black 25%, transparent 70%);
+	}
+
+	.polaroid.polaroid--start {
+		width: 480px;
+		padding: 18px 18px 100px 18px;
+	}
+
+	.final-polaroid-img {
+		width: 420px;
+		height: 460px;
+	}
+
+	.spot-1 {
+		width: 120vw;
+		height: 500px;
+		top: -5%;
+		transform: rotate(10deg);
+	}
+
+	.spot-2 {
+		width: 120vw;
+		height: 500px;
+		top: 18%;
+		transform: rotate(-5deg);
+	}
+
+	.spot-3 {
+		width: 700px;
+		height: 1000px;
+	}
+
+	.spot-4 {
+		width: 700px;
+		height: 1000px;
+		left: 80%;
+	}
+
+	.where-section .polaroid.polaroid--compact {
+		position: relative;
+		top: 0;
+		right: 0;
+		transform: rotate(5deg);
+		margin: 0;
+		width: 420px;
+		padding: 20px 20px 60px 20px;
+	}
+
+	.where-section .polaroid.polaroid--compact img {
+		height: 280px;
+	}
+
+	.rsvp-form {
+		width: 620px;
+		height: 692px;
+		background-image: url('images/bg-images/form_frame_computer.svg');
+		background-size: 100% 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding: 40px 80px;
+		margin: 0 auto;
+	}
+
+	.form-title-main {
+		font-size: 28px;
+		margin-bottom: 12px;
+	}
+
+	.form-title-alcohol {
+		font-size: 22px;
+	}
+
+	.contacts {
+		/* Возвращаем в границы центрального контейнера */
+		width: 100% !important;
+		margin-left: 0 !important;
+		margin-right: 0 !important;
+		flex-direction: column !important;
+		align-items: center !important;
+		gap: 40px !important;
+		overflow: visible !important;
+	}
+
+	.contacts p {
+		width: 100%;
+		margin-bottom: 20px;
+	}
+
+	.contact-pill {
+		width: 100% !important;
+		margin-bottom: 0 !important;
+	}
+
+	.contact-img {
+		width: 550px !important;
+	}
+
+	/* Анастасия - прижимаем влево */
+	.contact-anastasia {
+		justify-content: flex-start !important;
+	}
+
+	/* Сдвигаем и РАЗМЫВАЕМ левый обрезанный край маской */
+	.contact-anastasia .contact-img {
+		transform: translateX(-40px) !important;
+		-webkit-mask-image: linear-gradient(to right, transparent 0%, black 20%);
+		mask-image: linear-gradient(to right, transparent 0%, black 20%);
+	}
+
+	/* Валерия - прижимаем вправо */
+	.contact-valeria {
+		justify-content: flex-end !important;
+	}
+
+	/* Сдвигаем и РАЗМЫВАЕМ правый обрезанный край маской */
+	.contact-valeria .contact-img {
+		transform: translateX(40px) !important;
+		-webkit-mask-image: linear-gradient(to left, transparent 0%, black 20%);
+		mask-image: linear-gradient(to left, transparent 0%, black 20%);
+	}
+
+	/* --- ИСПРАВЛЕННЫЙ БЛОК "ГДЕ" --- */
+	.where-section {
+		display: flex !important;
+		flex-direction: row !important;
+		align-items: center !important;
+		justify-content: center !important;
+		gap: 60px !important;
+		width: 100% !important;
+		margin-top: 30px !important;
+	}
+
+	.where-text {
+		width: 50% !important;
+		text-align: left !important;
+	}
+
+	.where-text h3 {
+		font-size: 60px !important;
+	}
+
+	.where-section .polaroid.polaroid--compact {
+		position: relative !important;
+		top: 0 !important;
+		right: 0 !important;
+		transform: rotate(5deg) !important;
+		margin: 0 !important;
+		/* ДОБАВЛЕНЫ !important для перекрытия мобильной версии */
+		width: 420px !important;
+		max-width: none !important;
+		padding: 20px 20px 60px 20px !important;
+	}
+
+	.where-section .polaroid.polaroid--compact img {
+		height: 280px !important;
+		width: 100% !important;
+	}
+}
